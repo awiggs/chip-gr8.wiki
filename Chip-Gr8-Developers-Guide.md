@@ -1,5 +1,3 @@
-# Chip-Gr8 Developers Guide
-
 This document provides assistance with managing several complex development tasks associated with Chip-Gr8 as well as any other information which is not user facing, but needs to be tracked by developers.
 
 ## Changing the Chip-8 Struct
