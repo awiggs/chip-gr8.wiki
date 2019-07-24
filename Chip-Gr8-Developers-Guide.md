@@ -37,6 +37,10 @@ The current format of the Chip-8 struct includes the fields as a union with RAM,
 
 The fields of the struct CANNOT be pointers as this will prevent the struct from being pickled (needed for a number of tasks in the app, saving state, loading state, parallelization, etc.).
 
+## Updating Version Numbers
+
+The version number is extracted by `setup.py` from `chipgr8/__init__.py`. The init file is where the version number should be incremented. All other locations of the version number should try to refer to this one.
+
 ## Building Wheels
 
 TODO
