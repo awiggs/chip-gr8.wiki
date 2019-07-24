@@ -43,8 +43,28 @@ The version number is tracked by the file `chipgr8/VERSION`. This is a plaintext
 
 ## Building Wheels
 
-TODO
+Prior to building wheels, ensure that the version number is correct. If you are going to be pushing a new build to Pip you will want to increment the version number in some way as older versions CANNOT be overwritten.
+
+### Locally
+
+To build locally run
+
+```
+python setup.py sdist bdist_wheel
+```
+
+This will produce a package and a set of wheels (based on your machine) in `/dist`. These files will allow for those on the same platform to avoid building the c code of our project from source. In order to support windows however, we need to make 4 additional builds, we can do this using [appveyor](https://www.appveyor.com/).
+
+### Remotely
+
+Login to appveyor and open the Chip-G8 project. In the top right click `NEW BUILD` and then wait for the build to finish. The build performs 4 jobs, one for python36, python 37, python36-x64, and python37-x64. Once these are done save the 4 artifacts produced to your computer. You can find the artifact of a job by clicking on the job and then clicking `Artifacts`.
+
+The 4 wheel files produced by appveyor need to be placed in `/dist` with the files produced from your local build.
 
 ## Deploying to Pip
 
-TODO
+Deploying to pip is as easy as running the following command and logging in
+
+```
+twine upload dist/*
+```
