@@ -39,7 +39,7 @@ The fields of the struct CANNOT be pointers as this will prevent the struct from
 
 ## Updating Version Numbers
 
-The version number is extracted by `setup.py` from `chipgr8/__init__.py`. The init file is where the version number should be incremented. All other locations of the version number should try to refer to this one.
+The version number is tracked by the file `chipgr8/VERSION`. This is a plaintext file which should contain only the version text (eg. 0.0.3). This file is read by `chipgr8/__init__.py` and `setup.py`. Any other files that need the version should refer to this file as the single source of truth.
 
 ## Building Wheels
 
